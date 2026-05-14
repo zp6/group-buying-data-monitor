@@ -1,0 +1,89 @@
+# ============================================================
+# 团购+外卖数据监测系统 配置文件
+# ============================================================
+
+# 全局设置
+global:
+  # 请求间隔（秒），避免触发反爬
+  request_delay_min: 2
+  request_delay_max: 5
+  # 请求超时（秒）
+  request_timeout: 15
+  # 重试次数
+  max_retries: 3
+  # 日志级别: DEBUG / INFO / WARNING / ERROR
+  log_level: INFO
+  # 日志文件路径
+  log_file: logs/monitor.log
+  # 数据存储目录
+  data_dir: data
+  # 是否启用 Selenium fallback（需要 Chrome）
+  selenium_enabled: true
+  # Chrome 驱动路径（留空则自动下载）
+  chromedriver_path: ""
+
+# 飞书推送配置
+feishu:
+  # 评价平台推送 Webhook（每2小时推送）
+  review_webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx"
+  # 外卖平台推送 Webhook（每30分钟推送）
+  takeaway_webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx"
+  # 统一 Webhook（如果只有一个，上面两个填相同地址即可）
+  # 消息卡片模板颜色
+  warning_color: red     # 数据异常时
+  normal_color: blue     # 正常时
+  # @的人（open_id 列表，留空不@）
+  at_users: []
+
+# 门店配置 —— 可配置多家门店
+stores:
+  - name: "示例门店-国贸店"
+    region: "北京"
+    # 各平台店铺 ID / URL
+    platforms:
+      dianping:
+        shop_id: "H1234567890"
+        # 或者直接填店铺主页 URL
+        url: "https://www.dianping.com/shop/H1234567890"
+      douyin:
+        shop_id: "7300000000000000000"
+        poi_id: ""
+      gaode:
+        # 高德 POI ID
+        poi_id: "B000A8UMC0"
+        # 高德 API Key（Web服务API）
+        api_key: "your_gaode_api_key_here"
+      meituan:
+        # 美团外卖门店 ID
+        wm_poi_id: "1234567"
+        # 美团 cookies（从浏览器获取）
+        cookies: ""
+      eleme:
+        # 饿了么门店 ID
+        shop_id: "1234567"
+        cookies: ""
+      jd:
+        # 京东外卖门店 ID
+        shop_id: "1234567"
+        cookies: ""
+
+  # 可以继续添加更多门店
+  # - name: "示例门店-望京店"
+  #   region: "北京"
+  #   platforms: ...
+
+# 监测指标阈值（可选，用于异常告警）
+thresholds:
+  # 评分低于此值告警
+  rating_min: 4.0
+  # 评论数单次下降超过此比例告警
+  review_drop_ratio: 0.1
+  # 商圈排名跌出此名次告警
+  rank_max: 20
+
+# 调度配置
+scheduler:
+  # 评价平台抓取间隔（分钟）
+  review_interval: 120
+  # 外卖平台抓取间隔（分钟）
+  takeaway_interval: 30
